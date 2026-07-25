@@ -1,0 +1,190 @@
+<?xml version="1.0" encoding="UTF-8"?>
+<jasperReport xmlns="http://jasperreports.sourceforge.net/jasperreports"
+              xmlns:xsi="http://www.w3.org/2001/XMLSchema-instance"
+              xsi:schemaLocation="http://jasperreports.sourceforge.net/jasperreports http://jasperreports.sourceforge.net/xsd/jasperreport.xsd"
+              name="sales_summary"
+              pageWidth="595" pageHeight="842"
+              columnWidth="515"
+              leftMargin="40" rightMargin="40" topMargin="40" bottomMargin="40"
+              whenNoDataType="AllSectionsNoDetail">
+
+    <property name="net.sf.jasperreports.default.font.name" value="Sarabun"/>
+
+    <style name="Base" isDefault="true" fontName="Sarabun" fontSize="11"/>
+    <style name="TitleText" style="Base" fontSize="18" isBold="true"/>
+    <style name="LabelText" style="Base" fontSize="11" isBold="true"/>
+    <style name="TableHeader" style="Base" fontSize="11" isBold="true" forecolor="#FFFFFF"
+           mode="Opaque" backcolor="#2F5597"/>
+    <style name="TableCell" style="Base" fontSize="11"/>
+    <style name="TotalText" style="Base" fontSize="12" isBold="true"/>
+    <style name="FooterText" style="Base" fontSize="9" forecolor="#666666"/>
+
+    <parameter name="REPORT_TITLE" class="java.lang.String"/>
+    <parameter name="DOCUMENT_NO" class="java.lang.String"/>
+    <parameter name="CUSTOMER_NAME" class="java.lang.String"/>
+    <parameter name="ISSUED_DATE" class="java.lang.String"/>
+    <parameter name="GRAND_TOTAL" class="java.math.BigDecimal"/>
+    <parameter name="GENERATED_AT" class="java.lang.String"/>
+
+    <field name="no" class="java.lang.Integer"/>
+    <field name="description" class="java.lang.String"/>
+    <field name="quantity" class="java.lang.Integer"/>
+    <field name="unitPrice" class="java.math.BigDecimal"/>
+    <field name="amount" class="java.math.BigDecimal"/>
+
+    <title>
+        <band height="104" splitType="Stretch">
+            <textField textAdjust="StretchHeight">
+                <reportElement style="TitleText" x="0" y="0" width="515" height="26"/>
+                <textElement textAlignment="Center"/>
+                <textFieldExpression><![CDATA[$P{REPORT_TITLE}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement style="LabelText" x="0" y="38" width="90" height="18"/>
+                <text><![CDATA[เลขที่เอกสาร:]]></text>
+            </staticText>
+            <textField>
+                <reportElement style="Base" x="90" y="38" width="200" height="18"/>
+                <textFieldExpression><![CDATA[$P{DOCUMENT_NO}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement style="LabelText" x="330" y="38" width="60" height="18"/>
+                <text><![CDATA[วันที่:]]></text>
+            </staticText>
+            <textField>
+                <reportElement style="Base" x="390" y="38" width="125" height="18"/>
+                <textFieldExpression><![CDATA[$P{ISSUED_DATE}]]></textFieldExpression>
+            </textField>
+
+            <staticText>
+                <reportElement style="LabelText" x="0" y="58" width="90" height="18"/>
+                <text><![CDATA[ลูกค้า:]]></text>
+            </staticText>
+            <textField textAdjust="StretchHeight">
+                <reportElement style="Base" x="90" y="58" width="425" height="18"/>
+                <textFieldExpression><![CDATA[$P{CUSTOMER_NAME}]]></textFieldExpression>
+            </textField>
+
+            <line>
+                <reportElement x="0" y="92" width="515" height="1" forecolor="#BFBFBF"/>
+            </line>
+        </band>
+    </title>
+
+    <columnHeader>
+        <band height="24" splitType="Stretch">
+            <staticText>
+                <reportElement style="TableHeader" x="0" y="0" width="35" height="24"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[#]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="35" y="0" width="250" height="24"/>
+                <box leftPadding="6"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle"/>
+                <text><![CDATA[รายการ / Description]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="285" y="0" width="50" height="24"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <text><![CDATA[จำนวน]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="335" y="0" width="85" height="24"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <text><![CDATA[ราคา/หน่วย]]></text>
+            </staticText>
+            <staticText>
+                <reportElement style="TableHeader" x="420" y="0" width="95" height="24"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <text><![CDATA[จำนวนเงิน]]></text>
+            </staticText>
+        </band>
+    </columnHeader>
+
+    <detail>
+        <band height="22" splitType="Stretch">
+            <textField>
+                <reportElement style="TableCell" x="0" y="0" width="35" height="22"
+                               isPrintWhenDetailOverflows="true"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{no}]]></textFieldExpression>
+            </textField>
+            <textField textAdjust="StretchHeight">
+                <reportElement style="TableCell" x="35" y="0" width="250" height="22"/>
+                <box leftPadding="6"/>
+                <textElement textAlignment="Left" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{description}]]></textFieldExpression>
+            </textField>
+            <textField>
+                <reportElement style="TableCell" x="285" y="0" width="50" height="22"
+                               isPrintWhenDetailOverflows="true"/>
+                <textElement textAlignment="Center" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{quantity}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="TableCell" x="335" y="0" width="85" height="22"
+                               isPrintWhenDetailOverflows="true"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{unitPrice}]]></textFieldExpression>
+            </textField>
+            <textField pattern="#,##0.00">
+                <reportElement style="TableCell" x="420" y="0" width="95" height="22"
+                               isPrintWhenDetailOverflows="true"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$F{amount}]]></textFieldExpression>
+            </textField>
+            <line>
+                <reportElement positionType="FixRelativeToBottom" x="0" y="21" width="515" height="1"
+                               forecolor="#D9D9D9"/>
+            </line>
+        </band>
+    </detail>
+
+    <pageFooter>
+        <band height="26" splitType="Stretch">
+            <textField>
+                <reportElement style="FooterText" x="0" y="6" width="300" height="14"/>
+                <textFieldExpression><![CDATA["สร้างเมื่อ " + $P{GENERATED_AT}]]></textFieldExpression>
+            </textField>
+            <!-- Two fields: the page number now, the page count once the whole report is filled. -->
+            <textField>
+                <reportElement style="FooterText" x="335" y="6" width="140" height="14"/>
+                <textElement textAlignment="Right"/>
+                <textFieldExpression><![CDATA["หน้า " + $V{PAGE_NUMBER} + " / "]]></textFieldExpression>
+            </textField>
+            <textField evaluationTime="Report">
+                <reportElement style="FooterText" x="475" y="6" width="40" height="14"/>
+                <box leftPadding="3"/>
+                <textElement textAlignment="Left"/>
+                <textFieldExpression><![CDATA[$V{PAGE_NUMBER}]]></textFieldExpression>
+            </textField>
+        </band>
+    </pageFooter>
+
+    <summary>
+        <band height="50" splitType="Stretch">
+            <line>
+                <reportElement x="0" y="4" width="515" height="1" forecolor="#BFBFBF"/>
+            </line>
+            <staticText>
+                <reportElement style="TotalText" x="215" y="12" width="205" height="22"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <text><![CDATA[รวมทั้งสิ้น / Grand Total]]></text>
+            </staticText>
+            <textField pattern="#,##0.00">
+                <reportElement style="TotalText" x="420" y="12" width="95" height="22"/>
+                <box rightPadding="6"/>
+                <textElement textAlignment="Right" verticalAlignment="Middle"/>
+                <textFieldExpression><![CDATA[$P{GRAND_TOTAL}]]></textFieldExpression>
+            </textField>
+        </band>
+    </summary>
+</jasperReport>

@@ -1,0 +1,25 @@
+spring:
+  application:
+    name: demoreport
+  jackson:
+    default-property-inclusion: non_null
+  # spring.mvc.problemdetails is intentionally left off: GlobalExceptionHandler extends
+  # ResponseEntityExceptionHandler, which already renders problem details.
+
+server:
+  port: 8080
+  error:
+    include-message: never
+
+app:
+  report:
+    # Classpath folder holding the .jrxml (or precompiled .jasper) templates.
+    template-location: reports
+    # Set to false while designing a template so edits apply without a restart.
+    cache-templates: true
+
+logging:
+  level:
+    com.example.demoreport: INFO
+    # JasperReports is chatty about font lookups at DEBUG.
+    net.sf.jasperreports: WARN

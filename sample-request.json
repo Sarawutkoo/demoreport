@@ -1,0 +1,11 @@
+{
+  "reportTitle": "รายงานสรุปยอดขาย / Sales Summary Report",
+  "documentNo": "INV-2026-0001",
+  "customerName": "บริษัท เดโม รีพอร์ต จำกัด (มหาชน)",
+  "issuedDate": "2026-07-25",
+  "items": [
+    { "description": "ค่าพัฒนาระบบรายงาน", "quantity": 2, "unitPrice": 15000.00 },
+    { "description": "Annual maintenance (MA) ปีที่ 1", "quantity": 1, "unitPrice": 8500.50 },
+    { "description": "ค่าฝึกอบรมผู้ใช้งาน", "quantity": 3, "unitPrice": 2500.00 }
+  ]
+}
